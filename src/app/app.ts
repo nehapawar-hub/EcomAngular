@@ -1,12 +1,24 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { appConfig } from './app.config';
 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.less'
+  styleUrl: './app.css'
+
 })
 export class App {
   protected readonly title = signal('ecomapplication');
+data = { Title: ' <h1> Welcome to Angular Application </h1> <script>alert("XSS Attack!");</script>' };
+
+onLogoClick() {
+  alert('Angular Logo Clicked!');
+}
+
+onKeyUp(newTitle: string){
+  this.data.Title = newTitle;
+  alert('key up is called');
+}
 }
