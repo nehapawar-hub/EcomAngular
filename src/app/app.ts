@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { appConfig } from './app.config';
-
+import { Signup } from './signup/signup';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Signup],
+  template: '<app-signup></app-signup>',
   templateUrl: './app.html',
   styleUrl: './app.css'
 
@@ -12,6 +12,7 @@ import { appConfig } from './app.config';
 export class App {
   protected readonly title = signal('ecomapplication');
 data = { Title: ' <h1> Welcome to Angular Application </h1> <script>alert("XSS Attack!");</script>' };
+course: any;
 
 onLogoClick() {
   alert('Angular Logo Clicked!');
